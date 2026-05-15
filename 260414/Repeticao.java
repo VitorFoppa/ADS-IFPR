@@ -16,7 +16,7 @@ public class Repeticao{
         k = 0;
         z = c;
         y = 1;
-        c = c - 1;
+        z = z - 1;
 
         while(k < c){
             for(i=0; i<z; i++){
