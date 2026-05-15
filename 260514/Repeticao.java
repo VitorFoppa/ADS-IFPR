@@ -14,9 +14,8 @@ public class Repeticao{
 
         c = LerInteiro("Digite um numero: ");
         k = 0;
-        z = c;
+        z = c - 1;
         y = 1;
-        z = z - 1;
 
         while(k < c){
             for(i=0; i<z; i++){
