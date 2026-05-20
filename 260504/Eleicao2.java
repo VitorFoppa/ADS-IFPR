@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Eleicao {
+public class Eleicao2 {
 
     public static Scanner entrada = new Scanner(System.in);
 

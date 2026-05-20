@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Triangulo {
+public class Triangulo44 {
     
     public static Scanner entrada = new Scanner(System.in);
 

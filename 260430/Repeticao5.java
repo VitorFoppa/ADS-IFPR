@@ -1,4 +1,4 @@
-public class Repeticao {
+public class Repeticao5 {
 
     public static void main(String[] args) {
         int x;

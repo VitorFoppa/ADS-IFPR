@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Main4 {
 
     public static Scanner entrada = new Scanner(System.in);
 
@@ -10,20 +10,24 @@ public class Main {
         valor = entrada.nextInt();
         return valor;
     }
-    
-    public static void main(String[] args) {
-        int i, x;
-        
-        x = lerInteiro("Valor inicial: ");
-        i = lerInteiro("Valor final: ");
 
-        while(x <= i){
-            if(x % 2 == 0){
-                System.out.println(x + " é par");
-            }else{
-                System.out.println(x + " é impar");
+    public static void main(String[] args) {
+        int x, i, z;
+        
+        x = 1;
+        i = 0;
+        z = 1;
+
+        x = lerInteiro("Digite um numero: ");
+
+        while(i<x){ 
+            while(z < x){
+                System.out.print(" * ");
+                z++;
             }
-            x = x+1;
+            System.out.println(" * ");
+            i++;
+            z = 1;
         }
     }
 }

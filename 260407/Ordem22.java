@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Ordem {
+public class Ordem22 {
 
     public static Scanner entrada = new Scanner(System.in);
 

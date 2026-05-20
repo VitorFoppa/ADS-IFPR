@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Calculadora {
+public class Calculadora2 {
     
     public static Scanner entrada = new Scanner(System.in);
 
@@ -19,6 +19,7 @@ public class Calculadora {
         return frase;
     }
 
+    @SuppressWarnings("ConvertToStringSwitch")
     public static void main(String[] args) {
         
         double n1;

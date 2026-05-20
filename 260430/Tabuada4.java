@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Tabuada4 {
 
     public static Scanner entrada = new Scanner(System.in);
 
@@ -11,23 +11,19 @@ public class Main {
         return valor;
     }
 
+
     public static void main(String[] args) {
-        int x, i, z;
-        
+        int k, x, y, z;
+
+        k = lerInteiro("Digite um numero: ");
         x = 1;
-        i = 0;
-        z = 1;
+        y = k;
 
-        x = lerInteiro("Digite um numero: ");
-
-        while(i<x){ 
-            while(z < x){
-                System.out.print(" * ");
-                z++;
-            }
-            System.out.println(" * ");
-            i++;
-            z = 1;
+        while(x <= 20){
+            z = y * x;
+            System.out.println(k + " x " + x + " = " + z);
+            x = x+1;
         }
+
     }
 }

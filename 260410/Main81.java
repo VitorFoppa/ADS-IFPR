@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Main81 {
     
     public static Scanner entrada = new Scanner(System.in);
 

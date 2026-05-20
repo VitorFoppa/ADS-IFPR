@@ -1,7 +1,7 @@
 //função para identificar o teclado
 import java.util.Scanner;
 
-public class Main{
+public class Main55{
 
     public static Scanner teclado = new Scanner(System.in);
 

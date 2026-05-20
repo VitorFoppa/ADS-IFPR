@@ -19,7 +19,7 @@ public class Soma {
     }
 
     public static void main(String[] args) {
-        int i, numero, positivos, negativos;
+        int numero, positivos, negativos;
 
         positivos = 0;
         negativos = 0;

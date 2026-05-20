@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
-public class Quadrado {
-    
+public class Main15 {
+
     public static Scanner entrada = new Scanner(System.in);
 
     public static int lerInteiro(String mensagem){
@@ -12,14 +12,18 @@ public class Quadrado {
     }
     
     public static void main(String[] args) {
-        int x, i;
-        x = lerInteiro("Valor inicial: ");
+        int i, x;
         
-        i = 1;
+        x = lerInteiro("Valor inicial: ");
+        i = lerInteiro("Valor final: ");
 
-        while(i <= x){
-            System.out.println(Math.pow(i,2));
-            i = i+1;
+        while(x <= i){
+            if(x % 2 == 0){
+                System.out.println(x + " é par");
+            }else{
+                System.out.println(x + " é impar");
+            }
+            x = x+1;
         }
     }
 }

@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Main77 {
     
     public static Scanner entrada = new Scanner(System.in);
 
@@ -28,20 +28,11 @@ public class Main {
 
         switch(operador){
 
-            case '+':
-                System.out.printf("%f + %f = %f\n", valor_1, valor_2, valor_1 + valor_2);
-                break;
-            case '-':
-                System.out.printf("%f - %f = %f\n", valor_1, valor_2, valor_1 - valor_2);
-                break;
-            case '*':
-                System.out.printf("%f * %f = %f\n", valor_1, valor_2, valor_1 * valor_2);
-                break;
-            case '/':
-                System.out.printf("%f / %f = %f\n", valor_1, valor_2, valor_1 / valor_2);
-                break;
-            default:
-                System.out.println("Operador invalido");
+            case '+' -> System.out.printf("%f + %f = %f\n", valor_1, valor_2, valor_1 + valor_2);
+            case '-' -> System.out.printf("%f - %f = %f\n", valor_1, valor_2, valor_1 - valor_2);
+            case '*' -> System.out.printf("%f * %f = %f\n", valor_1, valor_2, valor_1 * valor_2);
+            case '/' -> System.out.printf("%f / %f = %f\n", valor_1, valor_2, valor_1 / valor_2);
+            default -> System.out.println("Operador invalido");
         }
         
         

@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Fatorial {
+public class Fatorial2 {
 
     public static Scanner entrada = new Scanner(System.in);
 

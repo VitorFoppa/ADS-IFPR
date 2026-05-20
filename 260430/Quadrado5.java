@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
-public class Tabuada {
-
+public class Quadrado5 {
+    
     public static Scanner entrada = new Scanner(System.in);
 
     public static int lerInteiro(String mensagem){
@@ -10,20 +10,16 @@ public class Tabuada {
         valor = entrada.nextInt();
         return valor;
     }
-
-
+    
     public static void main(String[] args) {
-        int k, x, y, z;
+        int x, i;
+        x = lerInteiro("Valor inicial: ");
+        
+        i = 1;
 
-        k = lerInteiro("Digite um numero: ");
-        x = 1;
-        y = k;
-
-        while(x <= 20){
-            z = y * x;
-            System.out.println(k + " x " + x + " = " + z);
-            x = x+1;
+        while(i <= x){
+            System.out.println(Math.pow(i,2));
+            i = i+1;
         }
-
     }
 }
