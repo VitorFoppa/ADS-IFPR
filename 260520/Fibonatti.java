@@ -2,7 +2,7 @@ public class Fibonatti {
     
     public static void main(String[] args) {
         
-        int n = 7;
+        int n = 25;
         int z = 1;
         int x = 1;
         int y = 0;
