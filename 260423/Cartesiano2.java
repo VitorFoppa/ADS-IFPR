@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Cartesiano{
+public class Cartesiano2{
     
     public static Scanner entrada = new Scanner(System.in);
 
