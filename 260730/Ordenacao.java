@@ -14,6 +14,8 @@ public class Ordenacao {
     public static void main(String args[]){
         int[] valores;
         valores = new int[10];
+        int[] valores2;
+        valores2 = new int[10];
         int i;
         int esquerda = 0;
         int direita = 9;
@@ -24,16 +26,16 @@ public class Ordenacao {
 
         for(i = 0; i<valores.length; i++){
             if(valores[i] % 2 == 0){
-                valores[esquerda] = valores[i];
+                valores2[esquerda] = valores[i];
                 esquerda++;
             }else if(valores[i] % 2 != 0){
-                valores[direita] = valores[i];
+                valores2[direita] = valores[i];
                 direita--;
             }
         }
 
-        for(i = 0; i<valores.length; i++){
-            System.out.print(valores[i] + " ");
+        for(i = 0; i<valores2.length; i++){
+            System.out.print(valores2[i] + " ");
         }
 
     }
