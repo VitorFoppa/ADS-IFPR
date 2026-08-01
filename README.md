@@ -1,0 +1,1 @@
+Declaração de funções, parâmetros, valores padrão, escopo e funções como valores (callbacks) em JavaScript.
