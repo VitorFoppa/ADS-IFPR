@@ -40,7 +40,7 @@ public class Inverter {
 
     public static void main(String[] args){
         
-        String palavra = "subi no oonibus";
+        String palavra = "subonibus";
 
         System.out.println(inverter(palavra));
         System.out.println(removerEspacos(palavra));
