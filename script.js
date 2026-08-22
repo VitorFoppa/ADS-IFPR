@@ -1,118 +1,208 @@
-// ==========================================================
-// 1. SELEÇÃO DOS ELEMENTOS HTML
-// Guardamos referências aos elementos do DOM que serão usados
-// repetidamente, evitando buscar no DOM toda vez (melhor performance)
-// ==========================================================
-const inputTexto = document.querySelector('#input-texto');       // campo de texto do lembrete
-const selectPrioridade = document.querySelector('#select-prioridade'); // select de prioridade
-const btnAdicionar = document.querySelector('#btn-adicionar');   // botão "Adicionar"
-const listaLembretes = document.querySelector('#lista-lembretes'); // container onde os cards entram
-const msgErro = document.querySelector('#msg-erro');             // elemento para exibir erros
+const inputTexto = document.querySelector('#input-texto');
+const selectPrioridade = document.querySelector('#select-prioridade');
+const inputBotao = document.querySelector('#btn-adicionar'); // ← nome da variável
+const listaLembretes = document.querySelector('#lista-lembretes');
+const msgErro = document.querySelector('#msg-erro');
 
-// Valor padrão da prioridade, usado para resetar o select depois de adicionar
 const PRIORIDADE_PADRAO = 'baixa';
+const CHAVE_STORAGE = 'lembretes_app';
 
-// ==========================================================
-// 2. FUNÇÃO PRINCIPAL: adiciona um novo lembrete à lista
-// ==========================================================
+function getLembretes() {
+    const dados = localStorage.getItem(CHAVE_STORAGE);
+    return dados ? JSON.parse(dados) : [];
+}
+
+function salvarLembretes(lembretes) {
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(lembretes));
+}
+
+function gerarId() {
+    return Date.now() + Math.random().toString(36).substr(2, 9);
+}
+
+function adicionarAoStorage(texto, prioridade) {
+    const lembretes = getLembretes();
+    const novo = {
+        id: gerarId(),
+        texto,
+        prioridade,
+        concluido: false
+    };
+    lembretes.push(novo);
+    salvarLembretes(lembretes);
+    return novo;
+}
+
+function removerLembrete(id) {
+    const lembretes = getLembretes().filter(l => l.id !== id);
+    salvarLembretes(lembretes);
+}
+
+function atualizarStatus(id, concluido) {
+    const lembretes = getLembretes().map(l => {
+        if (l.id === id) return { ...l, concluido };
+        return l;
+    });
+    salvarLembretes(lembretes);
+}
+
 function adicionarLembrete() {
-  // Pega o texto digitado e remove espaços em branco no início/fim
-  const texto = inputTexto.value.trim();
-  // Pega a prioridade selecionada no <select>
-  const prioridade = selectPrioridade.value;
+    const texto = inputTexto.value.trim();
+    const prioridade = selectPrioridade.value;
 
-  // --- Validação ---
-  // Se o campo estiver vazio, mostra erro e interrompe a função (return)
-  if (texto === '') {
-    msgErro.textContent = 'Por favor, digite a descrição do lembrete!';
-    inputTexto.focus(); // devolve o foco pro campo, ajudando o usuário a corrigir
-    return; // encerra a função aqui, não cria o card
-  }
+    if (texto === '') {
+        msgErro.textContent = 'Por favor, digite a descrição do lembrete!';
+        inputTexto.focus();
+        return;
+    }
 
-  // Se passou na validação, garante que a mensagem de erro anterior suma
-  msgErro.textContent = '';
+    msgErro.textContent = '';
 
-  // --- Criação do card ---
-  // Delega a criação do elemento HTML para uma função separada 
-  const novoCard = criarCardLembrete(texto, prioridade);
-  // Insere o card criado dentro do container da lista
-  listaLembretes.appendChild(novoCard);
-  // --- Reset do formulário ---
-  // Limpa o campo de texto para o usuário poder digitar o próximo lembrete
-  inputTexto.value = '';
-  // Volta o select para a prioridade padrão
-  selectPrioridade.value = PRIORIDADE_PADRAO;
-  // Devolve o foco ao input, agilizando a digitação de vários lembretes seguidos
-  inputTexto.focus();
+    const lembrete = adicionarAoStorage(texto, prioridade);
+    const novoCard = criarCardLembrete(lembrete);
+    listaLembretes.appendChild(novoCard);
+
+    inputTexto.value = '';
+    selectPrioridade.value = PRIORIDADE_PADRAO;
+    inputTexto.focus();
+}
+const lixeira = document.querySelector('#lixeira');
+
+
+function enviarParaLixeira(card, aoConcluir) {
+    if (card.classList.contains('saindo')) return; // evita clique duplo
+
+    const origem = card.getBoundingClientRect();
+    const destino = lixeira.getBoundingClientRect();
+
+    const dx = (destino.left + destino.width / 2) - (origem.left + origem.width / 2);
+    const dy = (destino.top + destino.height / 2) - (origem.top + origem.height / 2);
+    const rot = (Math.random() * 30 - 15).toFixed(1); // gira entre -15° e 15°
+
+    card.style.setProperty('--dx', `${dx}px`);
+    card.style.setProperty('--dy', `${dy}px`);
+    card.style.setProperty('--rot', `${rot}deg`);
+    card.classList.add('saindo');
+
+    card.addEventListener('transitionend', () => {
+        lixeira.classList.add('recebendo');
+        lixeira.addEventListener('animationend', () => {
+            lixeira.classList.remove('recebendo');
+        }, { once: true });
+
+        aoConcluir();
+    }, { once: true });
 }
 
+function criarCardLembrete(lembrete) {
+    const { id, texto, prioridade, concluido } = lembrete;
 
-// ==========================================================
-// 3. CRIAÇÃO DO CARD (de forma segura, sem innerHTML)
-// Construir os elementos "na mão" evita XSS: se usássemos innerHTML
-// com o texto do usuário, alguém poderia digitar código HTML/JS malicioso
-// ==========================================================
-function criarCardLembrete(texto, prioridade) {
-  // Cria o elemento principal do card (div)
-  const card = document.createElement('div');
-  // Adiciona a classe base do card + a classe da prioridade (ex: "card-item alta")
-  // Isso permite estilizar cada prioridade com uma cor diferente via CSS
-  card.classList.add('card-item', prioridade);
+    const card = document.createElement('div');
+    card.classList.add('card-item', prioridade);
+    if (concluido) card.classList.add('concluido');
+    card.dataset.id = id;
 
-  // Div que agrupa o texto e a prioridade (conteúdo textual do card)
-  const infoWrapper = document.createElement('div');
+    const infoWrapper = document.createElement('div');
 
-  // Parágrafo que vai conter o texto em negrito
-  const paragrafo = document.createElement('p');
-  const strong = document.createElement('strong');
-  // textContent (em vez de innerHTML) insere o texto como TEXTO PURO,
-  // não como HTML — por isso é seguro contra injeção de scripts
-  strong.textContent = texto;
-  paragrafo.appendChild(strong);
+    const paragrafo = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = texto;
+    paragrafo.appendChild(strong);
 
-  // Elemento pequeno mostrando a prioridade em maiúsculas
-  const pequeno = document.createElement('small');
-  pequeno.textContent = `Prioridade: ${prioridade.toUpperCase()}`;
+    const pequeno = document.createElement('small');
+    pequeno.textContent = `Prioridade: ${prioridade.toUpperCase()}`;
 
-  // Junta o parágrafo e o "small" dentro do wrapper de informações
-  infoWrapper.append(paragrafo, pequeno);
+    infoWrapper.append(paragrafo, pequeno);
 
-  // --- Botão de excluir ---
-  const btnDeletar = document.createElement('button');
-  btnDeletar.type = 'button'; // evita que o botão tente submeter algum form
-  btnDeletar.classList.add('btn-deletar');
-  btnDeletar.textContent = 'Excluir';
-  // aria-label ajuda leitores de tela a saberem QUAL lembrete será excluído,
-  // já que existem vários botões "Excluir" iguais na página
-  btnDeletar.setAttribute('aria-label', `Excluir lembrete: ${texto}`);
-  // Ao clicar, remove o card inteiro do DOM
-  btnDeletar.addEventListener('click', () => card.remove());
+    const btnDeletar = document.createElement('button');
+    btnDeletar.type = 'button';
+    btnDeletar.classList.add('btn-deletar');
+    btnDeletar.textContent = 'Excluir';
+    btnDeletar.setAttribute('aria-label', `Excluir lembrete: ${texto}`);
 
-  // Monta o card final: informações + botão de excluir
-  card.append(infoWrapper, btnDeletar);
-
-  // Retorna o card pronto para ser inserido na lista
-  return card;
-}
-
-// ==========================================================
-// 4. EVENTOS DA PÁGINA
-// ==========================================================
-
-// Clique no botão "Adicionar" dispara a função principal
-btnAdicionar.addEventListener('click', adicionarLembrete);
-
-// Permite adicionar o lembrete pressionando "Enter" dentro do input
-inputTexto.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Enter') {
-    // Evita comportamento padrão do Enter (ex: submit de formulário)
-    evento.preventDefault();
-    adicionarLembrete();
-  }
+    btnDeletar.addEventListener('click', (event) => {
+    event.stopPropagation();
+    enviarParaLixeira(card, () => {
+        removerLembrete(id);
+        card.remove();
+    });
 });
 
-// Assim que o usuário começa a digitar de novo, some com a mensagem de erro
-// (melhora a experiência: o erro não fica "preso" na tela sem necessidade)
-inputTexto.addEventListener('input', () => {
-  if (msgErro.textContent) msgErro.textContent = '';
+    card.addEventListener('click', () => {
+        const estaConcluido = card.classList.toggle('concluido');
+        atualizarStatus(id, estaConcluido);
+    });
+
+    card.append(infoWrapper, btnDeletar);
+
+    return card;
+}
+
+function carregarLembretes() {
+    const lembretes = getLembretes();
+    lembretes.forEach(lembrete => {
+        const card = criarCardLembrete(lembrete);
+        listaLembretes.appendChild(card);
+    });
+}
+
+const btnTema = document.querySelector('#btn-tema');
+const CHAVE_TEMA = 'tema_escuro';
+
+function carregarTema() {
+    const temaSalvo = localStorage.getItem(CHAVE_TEMA);
+    if (temaSalvo === 'true') {
+        document.body.classList.add('tema-escuro');
+        btnTema.textContent = '☀️';
+    }
+}
+
+function alternarTema() {
+    const estaEscuro = document.body.classList.toggle('tema-escuro');
+    localStorage.setItem(CHAVE_TEMA, estaEscuro);
+    btnTema.textContent = estaEscuro ? '☀️' : '🌙';
+}
+
+const inputPesquisa = document.querySelector('#input-pesquisa');
+
+function filtrarLembretes() {
+    const termo = inputPesquisa.value.trim().toLowerCase();
+    const cards = document.querySelectorAll('.card-item');
+
+    cards.forEach(card => {
+        const texto = card.querySelector('strong').textContent.toLowerCase();
+        const prioridade = card.querySelector('small').textContent.toLowerCase();
+        const corresponde = texto.includes(termo) || prioridade.includes(termo);
+
+        if (corresponde) {
+            card.classList.remove('oculto');
+            // Só destaca se o usuário está realmente digitando algo
+            if (termo !== '') {
+                card.classList.add('destacado');
+            } else {
+                card.classList.remove('destacado');
+            }
+        } else {
+            card.classList.add('oculto');
+            card.classList.remove('destacado');
+        }
+    });
+}
+
+
+
+// Escuta enquanto digita (filtro em tempo real)
+inputPesquisa.addEventListener('input', filtrarLembretes);
+
+document.addEventListener('DOMContentLoaded', () => {
+    carregarTema();
+    carregarLembretes();
+    
+    inputBotao.addEventListener('click', adicionarLembrete);
+    btnTema.addEventListener('click', alternarTema);
+    inputPesquisa.addEventListener('input', filtrarLembretes);  // ← novo
+    
+    inputTexto.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') adicionarLembrete();
+    });
 });

@@ -10,6 +10,7 @@
 
   <main class="container">
     <h1>📌 Meus Lembretes</h1>
+    <button id="btn-tema" type="button" aria-label="Alternar tema">🌙</button>
 
     <!-- Formulário de Entrada -->
     <div class="card-inputs">
@@ -31,8 +32,20 @@
       <p id="msg-erro" class="erro"></p>
     </div>
 
+    <div class="grupo-pesquisa">
+    <input 
+      type="text" 
+      id="input-pesquisa" 
+      placeholder="🔍 Pesquisar lembrete..." 
+      autocomplete="off"
+    >
+  </div>
+
     <!-- Container onde os cards serão gerados dinamicamente -->
     <section id="lista-lembretes" class="grid-lembretes"></section>
+
+    <div id="lixeira" aria-hidden="true">🗑️</div>
+
   </main>
 
   <script src="script.js"></script>
