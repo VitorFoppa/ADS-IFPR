@@ -29,6 +29,9 @@ public class Imagens {
             }else if(imagem == 3){
                 arquivo = new FileReader("bella.ppm");
                 nomeArquivo = "bella.ppm";
+            }else if(imagem == 4){
+                arquivo = new FileReader("Agnes.ppm");
+                nomeArquivo = "Agnes.ppm";
             }else{
                 System.out.println("Imagem não encontrada");
                 return;
@@ -73,6 +76,11 @@ public class Imagens {
                     terceiro[i] = 0;
 
                 } else if (imagem == 3) {
+                    primeiro[i] = entrada.nextInt();
+                    segundo[i] = entrada.nextInt();
+                    terceiro[i] = entrada.nextInt();
+
+                } else if (imagem == 4) {
                     primeiro[i] = entrada.nextInt();
                     segundo[i] = entrada.nextInt();
                     terceiro[i] = entrada.nextInt();
@@ -142,6 +150,10 @@ public class Imagens {
 
                 } else if (imagem == 3) {
                     writer.println(primeiro[i] + " " + segundo[i] + " " + terceiro[i]);
+                
+
+                }else if (imagem == 4) {
+                    writer.println(primeiro[i] + " " + segundo[i] + " " + terceiro[i]);
                 }
             }
             System.out.println("Arquivo gerado com sucesso: " + nomeNovo);
@@ -150,6 +162,7 @@ public class Imagens {
             System.err.println("Erro ao manipular o arquivo");
         }
     }
+
 
     public static void rotacionar90(int[] primeiro, int[] segundo, int[] terceiro, int largura, int altura) {
 
@@ -245,7 +258,7 @@ public class Imagens {
     }
 
     public static void main(String[] args){
-        int imagemSelecionada = lerInteiro("Digite a imagem a ser selecionada = 1 -> mapa, 2 -> dino e 3 -> bella");
+        int imagemSelecionada = lerInteiro("Digite a imagem a ser selecionada = 1 -> mapa, 2 -> dino, 3 -> bella e 4 -> Agnes");
 
         int acaoFeita = lerInteiro("Digite a ação a ser feita = 1 -> rotacao sentido horário 90, 2 -> espelhamento horizontal e 3 -> espelhamento vertical");
 
