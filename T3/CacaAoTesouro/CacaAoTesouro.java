@@ -21,11 +21,13 @@ public class CacaAoTesouro{
 
             for (int i = 0; i < linhas; i++) {
                 for (int j = 0; j < colunas; j++) {
-                    MatrizLinha[i][j] = entrada.nextInt();
+                    //salva cada dado separadamente, mas com a mesma referencia i,j.
+                    MatrizLinha[i][j] = entrada.nextInt(); 
                     MatrizColuna[i][j] = entrada.nextInt();
                 }
             }
 
+            //matriz de inteiros vazia (tudo é 0).
             int[][] percorrido = new int[linhas][colunas];
 
             int linhaAtual = linhaInicial;
@@ -37,6 +39,7 @@ public class CacaAoTesouro{
 
                 System.out.println(linhaAtual + "," + colunaAtual);
 
+                //define o proximo local para ir.
                 int proxLinha = MatrizLinha[linhaAtual][colunaAtual];
                 int proxColuna = MatrizColuna[linhaAtual][colunaAtual];
 

@@ -45,6 +45,7 @@ public class Imagens {
             
             int maximo;
 
+            //tamanho maximo 
             switch (formato.toUpperCase()) {
                 case "P1":
                     maximo = 255;
@@ -88,6 +89,7 @@ public class Imagens {
             }
 
             String sufixo = "";
+            //definição por causa da rotação de 90.
             int larguraFinal = largura;
             int alturaFinal = altura;
 
@@ -175,12 +177,12 @@ public class Imagens {
         for (int linha = 0; linha < altura; linha++) {
             for (int coluna = 0; coluna < largura; coluna++) {
 
-                int antigo = linha * largura + coluna;
+                int antigo = linha * largura + coluna; //cria um indice com base na matriz.
 
-                int novaLinha = coluna;
-                int novaColuna = acumulador;
+                int novaLinha = coluna; //troca a linha pela coluna.
+                int novaColuna = acumulador; //troca a coluna pelo acumulador decrecente.
 
-                int novo = novaLinha * altura + novaColuna;
+                int novo = novaLinha * altura + novaColuna; //atualiza o indice com os valores rotacionados.
 
                 novoPrimeiro[novo] = primeiro[antigo];
                 novoSegundo[novo] = segundo[antigo];
@@ -190,6 +192,8 @@ public class Imagens {
             acumulador--;
         }
 
+
+        //reconstroe os vetores dos pixeis com os novos valores.
         for (int i = 0; i < primeiro.length; i++) {
             primeiro[i] = novoPrimeiro[i];
             segundo[i] = novoSegundo[i];
@@ -206,11 +210,11 @@ public class Imagens {
         for (int linha = 0; linha < altura; linha++) {
             for (int coluna = 0; coluna < largura; coluna++) {
 
-                int antigo = linha * largura + coluna;
+                int antigo = linha * largura + coluna;//criação do indice.
 
-                int novaColuna = largura - 1 - coluna;
+                int novaColuna = largura - 1 - coluna; //inverte a coluna.
 
-                int novo = linha * largura + novaColuna;
+                int novo = linha * largura + novaColuna;//recria o indice.
 
                 novoPrimeiro[novo] = primeiro[antigo];
                 novoSegundo[novo] = segundo[antigo];
@@ -238,7 +242,7 @@ public class Imagens {
 
                 int antigo = linha * largura + coluna;
 
-                int novaLinha = acumulador;
+                int novaLinha = acumulador;//troca as linhas superiores pelas inferiores.
 
                 int novo = novaLinha * largura + coluna;
 
