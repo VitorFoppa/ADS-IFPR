@@ -68,6 +68,12 @@ Antes de executar as demonstrações pela primeira vez, é necessário construir
 Dentro da pasta `docker`, execute:
 
 ```bash
+docker compose build
+
+-------------------
+OU
+-------------------
+
 docker-compose build
 ```
 
@@ -82,6 +88,12 @@ Depois de construir a imagem, os programas podem ser executados individualmente.
 ### Demonstração 1 - Multiplicação de matrizes
 
 ```bash
+docker compose run --rm python python multiplicacao_matrizes.py
+
+------------------------
+OU
+------------------------
+
 docker-compose run --rm python python multiplicacao_matrizes.py
 ```
 
@@ -90,6 +102,14 @@ O programa solicita as dimensões e os valores das matrizes A e B, realiza a mul
 ### Demonstração 2 - Média de um vetor
 
 ```bash
+docker compose run --rm python python media_vetor.py
+
+
+-----------------------
+OU
+-----------------------
+
+
 docker-compose run --rm python python media_vetor.py
 ```
 
@@ -103,6 +123,12 @@ O programa recebe uma sequência de números e apresenta:
 ### Demonstração 3 - Cadastro e registro em arquivos
 
 ```bash
+docker compose run --rm python python cadastro_registro_arquivos.py
+
+-----------------------------
+OU
+-----------------------------
+
 docker-compose run --rm python python cadastro_registro_arquivos.py
 ```
 
