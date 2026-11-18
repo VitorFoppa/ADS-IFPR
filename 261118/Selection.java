@@ -20,8 +20,8 @@ public static void selectionSort(int[] v){
 
     for(i=0;i<v.length-1;i++){
         //procura pelo menor valor
-        menor_val = v[i]
-        menor_pos = i
+        menor_val = v[i];
+        menor_pos = i;
         for(j=i+1;j<v.length;j++){
             if(v[j]<menor_val){
                 menor_val = v[j];
@@ -37,7 +37,7 @@ public static void selectionSort(int[] v){
 
         int[] vetor = {4, 1, 7, 0, 8, 5, 2, 9, 6, 3};
         mostrarVetor(vetor);
-        insertionSort(vetor);
+        selectionSort(vetor);
         mostrarVetor(vetor);
 
     }
