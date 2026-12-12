@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCADE_VERSE // Terminal_R00T</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>       
+        :root {
+            --cyber-black: #000000;         
+            --cyber-gray-dark: #0d0d11;    
+            --cyber-neon-cyan: #0ff;
+            --cyber-neon-pink: #f0f;
+            --cyber-neon-yellow: #ff0;
+            --cyber-border-glow: #33333a; 
+            --font-terminal: 'Courier New', Courier, monospace;
+        }
+
+        html, body {
+            overflow-x: hidden; /* fallback navegadores muito antigos */
+            width: 100%;
+        }
+        @supports (overflow-x: clip) {
+            html, body {
+                overflow-x: clip;
+            }
+        }
+
+        body {
+            background-color: var(--cyber-black);
+            color: #ffffff;                  
+            font-family: var(--font-terminal);
+            background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.1) 50%, rgba(255, 255, 255, 0.01) 50%);
+            background-size: 100% 4px;
+        }
+
+        .text-muted {
+            color: #e0e0e0 !important;     
+        }
+
+        .cyber-card {
+            background-color: var(--cyber-black) !important;
+            border: 1px solid var(--cyber-border-glow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--cyber-neon-cyan) !important;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+        }
+
+        .cyber-card:hover .card-img-top {
+            filter: grayscale(30%) contrast(120%);
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* --- ANIMAÇÕES DE GLITCH --- */
+        @keyframes glitchText {
+            0% { text-shadow: 0.5px 0 0 var(--cyber-neon-cyan), -0.5px 0 0 var(--cyber-neon-pink); }
+            2% { text-shadow: 2px 0 0 var(--cyber-neon-cyan), -2px 0 0 var(--cyber-neon-pink); }
+            4% { text-shadow: 0.5px 0 0 var(--cyber-neon-cyan), -0.5px 0 0 var(--cyber-neon-pink); }
+            98% { text-shadow: 0.5px 0 0 var(--cyber-neon-cyan), -0.5px 0 0 var(--cyber-neon-pink); }
+            100% { text-shadow: 2px 0 0 var(--cyber-neon-cyan), -2px 0 0 var(--cyber-neon-pink); }
+        }
+
+        @keyframes glitchBorder {
+            0%, 100% { border-color: var(--cyber-border-glow); box-shadow: 0 0 0 transparent; }
+            50% { border-color: var(--cyber-neon-pink); box-shadow: 0 0 12px var(--cyber-neon-pink); }
+            51% { border-color: var(--cyber-neon-cyan); box-shadow: 0 0 12px var(--cyber-neon-cyan); }
+            52% { border-color: var(--cyber-border-glow); box-shadow: 0 0 0 transparent; }
+        }
+
+        @keyframes flicker {
+            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 1; }
+            20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.5; }
+        }
+
+        .text-glitch {
+            animation: glitchText 3s infinite;
+            color: #fff;
+        }
+
+        .text-flicker {
+            animation: flicker 4s infinite;
+        }
+
+        .cyber-btn {
+            border-radius: 0;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .cyber-btn-cyan {
+            border: 1px solid var(--cyber-neon-cyan);
+            color: var(--cyber-neon-cyan);
+            background: transparent;
+        }
+        .cyber-btn-cyan:hover {
+            background-color: var(--cyber-neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyber-neon-cyan);
+        }
+
+        .cyber-btn-pink {
+            border: 1px solid var(--cyber-neon-pink);
+            color: var(--cyber-neon-pink);
+            background: transparent;
+            animation: glitchBorder 5s infinite;
+        }
+        .cyber-btn-pink:hover {
+            background-color: var(--cyber-neon-pink);
+            color: #fff;
+        }
+
+        .hero-cyber-decay {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+                url('img/GTA.jpg') center/cover no-repeat;
+            border-bottom: 2px solid var(--cyber-border-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-cyber-decay::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: repeating-linear-gradient(90deg, #f0f, #f0f 2px, #0ff 2px, #0ff 4px);
+            opacity: 0.6;
+        }
+
+        .form-cyber {
+            background-color: #000000 !important;
+            border: 1px solid var(--cyber-border-glow) !important;
+            border-radius: 0 !important;
+            color: #ffffff !important;
+        }
+        .form-cyber:focus {
+            border-color: var(--cyber-neon-cyan) !important;
+            box-shadow: 0 0 10px var(--cyber-neon-cyan) !important;
+        }
+
+        @keyframes cyberTargetGlitch {
+            0%, 100% { 
+                border-color: var(--cyber-neon-yellow); 
+                box-shadow: 0 0 20px rgba(255, 255, 0, 0.6);
+                transform: scale(1.02);
+            }
+            50% { 
+                border-color: #fff; 
+                box-shadow: 0 0 30px #ff0, -3px 0 0 var(--cyber-neon-pink), 3px 0 0 var(--cyber-neon-cyan);
+                transform: scale(1.03) skewX(-2deg); 
+            }
+            95% {
+                transform: scale(1.02) skewX(0deg);
+            }
+        }
+
+        .cyber-card-targeted {
+            animation: cyberTargetGlitch 0.4s 4 alternate forwards !important;
+            z-index: 10;
+        }
+
+        #liveAlertPlaceholder {
+            width: 90%;
+            max-width: 500px;
+        }
+
+        @media (min-width: 992px) {
+            .sticky-cyber-sidebar {
+                position: -webkit-sticky;
+                position: sticky;
+                top: 4.5rem; /* logo abaixo da navbar fixa */
+            }
+        }
+
+        /* ── Utilitário responsivo ausente no Bootstrap padrão ── */
+        @media (min-width: 576px) {
+            .w-sm-auto { width: auto !important; }
+        }
+
+        /* ── Ajustes para ecrãs muito pequenos (< 576px) ── */
+        @media (max-width: 575.98px) {
+            .hero-cyber-decay h1.text-glitch {
+                font-size: 1.55rem;
+                line-height: 1.25;
+            }
+            .hero-cyber-decay .lead {
+                font-size: 0.875rem;
+            }
+            .card-img-top {
+                height: 170px;
+            }
+            #liveAlertPlaceholder {
+                width: 96%;
+            }
+        }
+
+        /* ── Imagens ligeiramente mais curtas em tablet ── */
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .card-img-top { height: 185px; }
+        }
+
+        /* ── Sidebar: espaçamento extra no topo em mobile ── */
+        @media (max-width: 991.98px) {
+            .sticky-cyber-sidebar {
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="pt-5">
+
+    <div id="liveAlertPlaceholder" class="position-fixed top-0 start-50 translate-middle-x mt-4 pt-3" style="z-index: 1100;"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-glitch text-uppercase" href="#">
+                <i class="bi bi-controller text-flicker me-2"></i>ARCADE_<span class="text-secondary">VERSE</span>
+            </a>
+            <button class="navbar-toggler border-secondary text-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active text-warning" href="#">// Home</a></li>
+                    <li class="nav-item">
+                        <button type="button" id="btnAnalisas" class="nav-link text-white bg-transparent border-0 text-start w-100">[Análises]</button>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" id="btnWarning" class="nav-link text-danger fw-bold bg-transparent border-0 text-start w-100">[W4RN1NG]</button>
+                    </li>
+                </ul>
+                <form id="searchForm" class="d-flex mt-2 mt-lg-0" role="search">
+                    <input id="searchInput" class="form-control me-2 form-cyber text-light border-secondary" type="search" placeholder="Procurar database..." aria-label="Search">
+                    <button class="btn cyber-btn cyber-btn-cyan" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-cyber-decay py-4 py-md-5 my-3 mt-5">
+        <div class="container py-3 py-md-5 text-center text-lg-start">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="badge bg-black text-danger border border-danger mb-3 text-uppercase fw-bold text-flicker">CRITICAL_SYSTEM_FAILURE</span>
+                    <h1 class="display-4 display-md-3 fw-black text-glitch text-uppercase mb-3">GTA 6 tem capa e data de pré-venda reveladas</h1>
+                    <p class="lead text-white small-mobile mb-4">A Rockstar Games, finalmente, revelou quando o GTA 6 terá sua pré-venda iniciada e até mesmo qual será a sua capa. Confira!</p>
+                    <a href="#" class="btn cyber-btn cyber-btn-pink btn-lg px-4 py-3 w-100 w-sm-auto">> LER_DADOS_CORROMPIDOS <i class="bi bi-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <div class="row g-4">
+            
+            <section class="col-lg-8">
+                <h2 class="h4 h3-md text-uppercase text-flicker mb-4 border-bottom border-secondary pb-2" style="color:var(--cyber-neon-cyan)"><i class="bi bi-terminal"></i> > Últimas_Transmissões</h2>
+                
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/Gang-of-Dragon.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Gang-of-Dragon">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-flicker" style="color:var(--cyber-neon-yellow)">Gang of Dragon não deve mesmo ver a luz do dia</h5>
+                                <p class="card-text text-muted small flex-grow-1">Mesmo sem dar notícias oficiais sobre o assunto, uma reportagem do site Eurogamer reuniu os tristes sinais desse fim precoce, envolvendo desde os relatos de que a NetEase não aceitou o pedido de financiamento extra para finalizarem o jogo.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-pink w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/Guild-Wars-3.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Cyberpunk PC">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-glitch" style="color:var(--cyber-neon-cyan)">Guild Wars 3 promete reunir o melhor da franquia</h5>
+                                <p class="card-text text-muted small flex-grow-1">Depois de aparecer com destaque na Summer Game Fest 2026, o promissor Guild Wars 3 rapidamente virou um dos jogos mais desejados no PC via Steam.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-cyan w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/The-Blood-of-Dawnwalker-1.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Esports">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title" style="color:var(--cyber-neon-yellow)">The Blood of Dawnwalker será estilo…os Fallout antigos?</h5>
+                                <p class="card-text text-muted small flex-grow-1">À primeira vista, a comparação pode parecer estranha. The Blood of Dawnwalker, o aguardado RPG de ação desenvolvido pela Rebel Wolves (estúdio fundado por veteranos de The Witcher 3), é focado numa narrativa sombria de vampiros e combates brutais.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-pink w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/Control.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Consolas">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title" style="color:var(--cyber-neon-cyan)">Sucesso de Control Resonant será importante para futuro da franquia</h5>
+                                <p class="card-text text-muted small flex-grow-1">Em uma recente entrevista ao Insider Gaming, Elmeri Raitanen, diretor de arte de Control Resonant, revealed que a Remedy planejou Resonant desde o início e o sucesso do novo jogo será importante para a franquia.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-cyan w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/Final-Fantasy-7-Revelation.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Setup Gaming">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title" style="color:var(--cyber-neon-yellow)">Final Fantasy 7 Revelation vai resolver debate de 2020</h5>
+                                <p class="card-text text-muted small flex-grow-1">Desde o lançamento de Final Fantasy 7 Remake lá em 2020, muitos fãs especulavam que, apesar do nome do jogo, a nova aventura de Cloud e seus amigos tinha mais cara de sequência do que de reimaginação, com muitos traços da narrativa fortalecendo essa ideia.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-pink w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col search-item" style="transition: opacity 0.4s ease;">
+                        <div class="card h-100 text-light cyber-card rounded-0">
+                            <img src="img/Xbox.jpg" class="card-img-top rounded-0 border-bottom border-dark" alt="Anime Gaming">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-glitch" style="color:var(--cyber-neon-cyan)">Estúdios do Xbox que serão fechados podem “comprar independência”</h5>
+                                <p class="card-text text-muted small flex-grow-1">Nesta semana, burburinhos e reportagens sobre o Xbox começar a fechar estúdios circularam, colocando em risco a Ninja Theory, Arkane, Compulsion e outros. Contudo, aparentemente alguns deles podem ter a opção de “comprar sua independência” e negociações estão acontecendo.</p>
+                                <a href="#" class="btn cyber-btn cyber-btn-cyan w-100 mt-3">> Aceder</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <aside class="col-lg-4 mt-5 mt-lg-0">
+                <div class="sticky-cyber-sidebar">
+                    
+                    <div class="p-4 mb-4 bg-black rounded-0 border" style="animation: glitchBorder 6s infinite;">
+                        <h4 class="text-glitch text-uppercase" style="color:var(--cyber-neon-yellow)"><i class="bi bi-shield-lock"></i> Acesso_R00T</h4>
+                        <p class="text-white small">Regista o teu sinal neural para receberes transmissões encriptadas diretamente no teu terminal.</p>
+                        <button type="button" class="btn cyber-btn cyber-btn-pink w-100" data-bs-toggle="modal" data-bs-target="#modalNewsletter">
+                            [ INICIAR_AUTENTICAÇÃO ]
+                        </button>
+                    </div>
+
+                    <div class="p-4 bg-black rounded-0 border border-secondary">
+                        <h4 class="text-uppercase mb-3 text-flicker" style="color:var(--cyber-neon-cyan)"><i class="bi bi-list-ol"></i> Protocolos_Ativos</h4>
+                        <ol class="list-group list-group-numbered list-group-flush bg-transparent">
+                            <li id="protocolo1" class="list-group-item bg-transparent text-white border-dark d-flex justify-content-between align-items-start px-0" style="cursor: pointer;">
+                                <div class="ms-2 me-auto text-truncate" style="max-width: 75%;">Caos_Tokyo.exe</div>
+                                <span class="badge border border-info text-info rounded-pill">RUN</span>
+                            </li>
+                            <li id="protocolo2" class="list-group-item bg-transparent text-white border-dark d-flex justify-content-between align-items-start px-0" style="cursor: pointer;">
+                                <div class="ms-2 me-auto text-truncate" style="max-width: 75%;">Pixel_Grime_Striker</div>
+                                <span class="badge border border-info text-info rounded-pill">RUN</span>
+                            </li>
+                            <li id="protocolo3" class="list-group-item bg-transparent text-white border-dark d-flex justify-content-between align-items-start px-0" style="cursor: pointer;">
+                                <div class="ms-2 me-auto text-danger text-flicker text-truncate" style="max-width: 70%;">Synth_City_Drift_CORRUPT</div>
+                                <span class="badge border border-danger text-danger rounded-pill">ERR</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="bg-black text-white py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <h5 class="text-uppercase fw-bold mb-3 text-glitch" style="color:var(--cyber-neon-pink)">ARCADE_VERSE // T_R00T</h5>
+                    <p class="small text-white">Hub central de subcultura digital, retro gaming corrompido e leaks corporativos. <span class="text-danger fw-bold">Aceder sob tua própria conta e risco.</span></p>
+                </div>
+                <div class="col-md-4 text-md-center">
+                    <h5 class="text-secondary text-uppercase fw-bold mb-3">// Links_Mortos</h5>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" data-bs-toggle="modal" data-bs-target="#modalSobreNos">[Sobre_Nós]</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" data-bs-toggle="modal" data-bs-target="#modalTermos">[Termos_de_Negação]</a></li>
+                        <li><a href="#" id="btnContactoWarning" class="text-danger text-decoration-none fw-bold">[C0NTACTO_W4RN1NG]</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="text-secondary text-uppercase fw-bold mb-3">// Redes_Infeção</h5>
+                    <div class="d-flex justify-content-center justify-content-md-end gap-2 fs-5">
+                        <a href="https://github.com/VitorFoppa" target="_blank" rel="noopener noreferrer" class="text-light btn btn-outline-info btn-sm"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4 opacity-50">
+            <div class="text-center text-muted small">
+                <p class="mb-0 text-flicker text-white">LOG_DATE: <span id="logDate"></span> // STATUS: DEGRADED // &copy; ARCADEVERSE</p>
+                <p id="insertCoinBtn" class="text-danger mt-1 fw-bold text-uppercase" style="cursor: pointer; transition: all 0.2s;" onmouseover="this.style.textShadow='0 0 10px #f05'" onmouseout="this.style.textShadow='none'">>> INSERT COIN OR DIE <<</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalNewsletter" tabindex="-1" aria-labelledby="modalNewsletterLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered px-3">
+            <div class="modal-content bg-black text-light border rounded-0" style="animation: glitchBorder 4s infinite;">
+                <div class="modal-header border-bottom border-dark rounded-0">
+                    <h5 class="modal-title text-glitch text-uppercase" style="color:var(--cyber-neon-pink)" id="modalNewsletterLabel"><i class="bi bi-key-fill"></i> Estabelecer_Link</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNewsletter">
+                        <div class="mb-3">
+                            <label for="inputNome" class="form-label fw-bold small" style="color:var(--cyber-neon-cyan)">_Identificação_Operador:</label>
+                            <input type="text" class="form-control form-cyber" id="inputNome" placeholder="Ex: R3b3l_Cell_01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label fw-bold small" style="color:var(--cyber-neon-cyan)">_Endereço_Rede (Email):</label>
+                            <input type="email" class="form-control form-cyber" id="inputEmail" placeholder="operador@net.corpo" required>
+                            <div class="form-text text-muted small">// A tua database não será vendida (por enquanto).</div>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input type="checkbox" class="form-check-input form-cyber" id="checkTermos" required>
+                            <label class="form-check-label text-white small" for="checkTermos">Aceito os riscos de infeção neural.</label>
+                        </div>
+                        <button type="submit" class="btn cyber-btn cyber-btn-cyan w-100">[ EXECUTAR_PROTOCOLO ]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSobreNos" tabindex="-1" aria-labelledby="modalSobreNosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered px-3">
+            <div class="modal-content bg-black text-light border border-info rounded-0">
+                <div class="modal-header border-bottom border-dark rounded-0">
+                    <h5 class="modal-title text-glitch text-uppercase" id="modalSobreNosLabel" style="color:var(--cyber-neon-cyan)"><i class="bi bi-info-square-fill"></i> Diretório_Sistema // Sobre_Nós</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body small font-monospace">
+                    <p class="text-info">>> INICIANDO EXTRAÇÃO DE METADADOS...</p>
+                    <p>O <span class="fw-bold text-warning">ARCADE_VERSE</span> é uma interface terminal clandestina desenvolvida para indexar dados de entretenimento digital, críticas analíticas e anomalias de hardware.</p>
+                    <p>Nascido nos servidores redundantes da sub-rede de Neo-Tokyo, o nosso objetivo é preservar memórias de software corrompido antes que as megacorporações limpem as bases de dados públicas.</p>
+                    <p class="text-muted mt-3">// Desenvolvido puramente para estudos de interfaces cibernéticas de alta densidade.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTermos" tabindex="-1" aria-labelledby="modalTermosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered px-3">
+            <div class="modal-content bg-black text-light border border-danger rounded-0" style="animation: glitchBorder 3s infinite;">
+                <div class="modal-header border-bottom border-dark rounded-0">
+                    <h5 class="modal-title text-glitch text-uppercase" id="modalTermosLabel" style="color:var(--cyber-neon-pink)"><i class="bi bi-file-earmark-medical-fill"></i> CONTRATO_ISENÇÃO_NEURAL</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body small font-monospace" style="max-height: 350px; overflow-y: auto;">
+                    <p class="text-danger fw-bold">LEIA COM ATENÇÃO ANTES QUE O SCRIPT EXPIRAR:</p>
+                    <p>1. Ao rolar esta página, concedes ao ARCADE_VERSE o direito irrevogável de usar ciclos ociosos da tua placa gráfica para minerar créditos na Deep Web.</p>
+                    <p>2. Não nos responsabilizamos por implosões de monitores, derretimento de coolers, ataques de nostalgia destrutiva ou pacotes de dados fantasmas rastreados pela polícia de rede.</p>
+                    <p>3. Se fores capturado por agentes corporativos por ler os nossos logs, este terminal vai negar a tua existência e apagar o teu histórico de navegação automaticamente.</p>
+                    <p>4. Em caso de glitch visual severo na tua retina, pisca três vezes e insere outra moeda. O suporte técnico não aceita reclamações de inteligências biológicas.</p>
+                    <p class="text-center text-warning mt-3">>> ACORDO ACEITO POR OMISSÃO DE RESPOSTA <<</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        const alertPlaceholder = document.getElementById('liveAlertPlaceholder')
+        const appendAlert = (message, type) => {
+          const wrapper = document.createElement('div')
+          wrapper.innerHTML = [
+            `<div class="alert alert-${type} alert-dismissible fade show bg-black border border-danger text-light rounded-0 shadow-lg mb-3" role="alert" style="border-width: 2px !important; box-shadow: 0 0 15px rgba(255,0,0,0.4) !important;">`,
+            `   <div class="fw-bold text-danger mb-1"><i class="bi bi-exclamation-triangle-fill text-flicker me-2"></i>ALERTA DO SISTEMA:</div>`,
+            `   <div class="small font-monospace text-white">${message}</div>`,
+            '   <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>',
+            '</div>'
+          ].join('')
+
+          alertPlaceholder.append(wrapper)
+          setTimeout(() => { wrapper.remove(); }, 5000);
+        }
+
+        // ATUALIZAÇÃO AUTOMÁTICA DA DATA DO LOG NO RODAPÉ
+        const logDateSpan = document.getElementById('logDate');
+        if (logDateSpan) {
+            const hoje = new Date();
+            const ano = hoje.getFullYear();
+            // Adiciona um zero à esquerda se o mês for menor que 10
+            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+            // Adiciona um zero à esquerda se o dia for menor que 10
+            const dia = String(hoje.getDate()).padStart(2, '0');
+            
+            // Injeta a data no formato AAAA.MM.DD
+            logDateSpan.textContent = `${ano}.${mes}.${dia}`;
+        }
+
+        // INTERAÇÃO CYBERPUNK: INSERT COIN OR DIE
+        const insertCoinBtn = document.getElementById('insertCoinBtn');
+        if (insertCoinBtn) {
+            insertCoinBtn.addEventListener('click', () => {
+                // Gera um ID de transação aleatório falso para parecer real
+                const txHash = 'TX_' + Math.random().toString(16).substring(2, 10).toUpperCase() + '_SYS';
+                
+                const msgCyber = `
+                    <span class="text-warning fw-bold">>> PROTOCOLO COIN_DRAIN ATIVADO...</span><br>
+                    • Sincronizando com a tua carteira neural... <span class="text-info">[OK]</span><br>
+                    • <span class="text-danger fw-bold">SALDO DRIFTADO:</span> 4,040.00 .E$ (EuroCréditos)<br>
+                    • <span class="text-muted">ID_TRANSAÇÃO:</span> ${txHash}<br>
+                    <span class="text-success fw-bold">>> OBRIGADO PELO JOGO, OPERADOR. ACESSO AO TERMINAL RENOVADO.</span>
+                `;
+                
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = [
+                  `<div class="alert alert-warning alert-dismissible fade show bg-black border border-warning text-light rounded-0 shadow-lg mb-3" role="alert" style="border-width: 2px !important; box-shadow: 0 0 20px rgba(255,165,0,0.5) !important;">`,
+                  `   <div class="fw-bold text-warning mb-1"><i class="bi bi-coin text-flicker me-2"></i>SINAL EXECUTADO COM SUCESSO:</div>`,
+                  `   <div class="small font-monospace text-white">${msgCyber}</div>`,
+                  '   <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>',
+                  '</div>'
+                ].join('');
+
+                alertPlaceholder.append(wrapper);
+                
+                // Pequeno efeito visual de glitch no próprio botão ao clicar
+                insertCoinBtn.style.color = '#0ff';
+                setTimeout(() => { insertCoinBtn.style.color = ''; }, 300);
+                setTimeout(() => { wrapper.remove(); }, 8000); // Fica aberto por 8 segundos devido à quantidade de texto
+            });
+        }
+
+        // LÓGICA DE CLIQUES NOS PROTOCOLO ATIVOS 
+        const prot1 = document.getElementById('protocolo1');
+        const prot2 = document.getElementById('protocolo2');
+        const prot3 = document.getElementById('protocolo3');
+
+        if (prot1) {
+            prot1.addEventListener('click', () => {
+                appendAlert('EXECUÇÃO INICIADA: A descarregar pacotes criptografados de Neo-Tokyo para o teu diretório root local... Progresso: 44%. Não desligues o terminal.', 'danger');
+            });
+        }
+
+        if (prot2) {
+            prot2.addEventListener('click', () => {
+                appendAlert('AVISO DE PRIVACIDADE: Pixel_Grime_Striker requisitou acesso total à tua câmara e microfone biológico. Acesso concedido por padrão de fábrica.', 'danger');
+            });
+        }
+
+        if (prot3) {
+            prot3.addEventListener('click', () => {
+                appendAlert('ALERTA CRÍTICO: Tentaste aceder a dados corrompidos. O teu IP foi reencaminhado para os servidores centrais da Arasaka Corp. Agentes de contenção a caminho.', 'danger');
+            });
+        }
+
+        const alertTrigger = document.getElementById('btnWarning')
+        if (alertTrigger) {
+          alertTrigger.addEventListener('click', () => {
+            appendAlert('Sinal de rede instável. Tentativa de intrusão detetada no Setor 7!', 'danger')
+          })
+        }
+
+        const contactoTrigger = document.getElementById('btnContactoWarning');
+        if (contactoTrigger) {
+            contactoTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                appendAlert('ERRO DE LINK DE SINAL: Frequência encriptada corrompida. Não respondas ao ping corporativo. Linha telefónica analógica cortada pelo Protocolo de Quarentena.', 'danger');
+            });
+        }
+
+        const formNewsletter = document.getElementById('formNewsletter');
+        if (formNewsletter) {
+            formNewsletter.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nomeOperador = document.getElementById('inputNome').value;
+                const modalElement = document.getElementById('modalNewsletter');
+                const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+                
+                const msgSucesso = `Link neural estabelecido com sucesso. Sessão iniciada como: <span class="text-info fw-bold">${nomeOperador}</span>.`;
+                const wrapper = document.createElement('div')
+                wrapper.innerHTML = [
+                  `<div class="alert alert-success alert-dismissible fade show bg-black border border-info text-light rounded-0 shadow-lg mb-3" role="alert" style="border-width: 2px !important; box-shadow: 0 0 15px rgba(0,255,255,0.4) !important;">`,
+                  `   <div class="fw-bold text-info mb-1"><i class="bi bi-shield-check text-flicker me-2"></i>SESSÃO INICIADA:</div>`,
+                  `   <div class="small font-monospace text-white">${msgSucesso}</div>`,
+                  '   <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>',
+                  '</div>'
+                ].join('')
+
+                alertPlaceholder.append(wrapper);
+                formNewsletter.reset();
+                setTimeout(() => { wrapper.remove(); }, 5000);
+            });
+        }
+
+        const analisesTrigger = document.getElementById('btnAnalisas')
+        if (analisesTrigger) {
+          analisesTrigger.addEventListener('click', () => {
+            const msgFontes = `
+                • Fonte das informações: https://flowgames.gg/<br>
+                • Crédito aos criadores.<br>
+                • Todo o conteúdo da página foi usado sem fins lucrativos, apenas para estudos.
+            `;
+            
+            const wrapper = document.createElement('div')
+            wrapper.innerHTML = [
+              `<div class="alert alert-info alert-dismissible fade show bg-black border border-info text-light rounded-0 shadow-lg mb-3" role="alert" style="border-width: 2px !important; box-shadow: 0 0 15px rgba(0,255,255,0.4) !important;">`,
+              `   <div class="fw-bold text-info mb-1"><i class="bi bi-database-fill-check text-flicker me-2"></i>FONTES DE INFORMAÇÃO DETETADAS:</div>`,
+              `   <div class="small font-monospace text-white">${msgFontes}</div>`,
+              '   <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>',
+              '</div>'
+            ].join('')
+
+            alertPlaceholder.append(wrapper)
+            setTimeout(() => { wrapper.remove(); }, 7000);
+          })
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const searchForm = document.getElementById('searchForm');
+
+        if (searchInput && searchForm) {
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                const cardItems = document.querySelectorAll('.search-item');
+
+                if (searchTerm === "") {
+                    cardItems.forEach(item => {
+                        item.style.opacity = "1";
+                        const cardDiv = item.querySelector('.cyber-card');
+                        cardDiv.classList.remove('cyber-card-targeted');
+                    });
+                    return;
+                }
+
+                cardItems.forEach(item => {
+                    const cardTitle = item.querySelector('.card-title').textContent.toLowerCase();
+                    const cardText = item.querySelector('.card-text').textContent.toLowerCase();
+                    const cardDiv = item.querySelector('.cyber-card');
+
+                    if (cardTitle.includes(searchTerm) || cardText.includes(searchTerm)) {
+                        item.style.opacity = "1";
+                    } else {
+                        item.style.opacity = "0.15";
+                        cardDiv.classList.remove('cyber-card-targeted');
+                    }
+                });
+            });
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const cardItems = document.querySelectorAll('.search-item');
+
+                if (searchTerm === "") return;
+
+                let encontrouPrimeiro = false;
+                cardItems.forEach(item => {
+                    const cardTitle = item.querySelector('.card-title').textContent.toLowerCase();
+                    const cardText = item.querySelector('.card-text').textContent.toLowerCase();
+                    const cardDiv = item.querySelector('.cyber-card');
+
+                    if ((cardTitle.includes(searchTerm) || cardText.includes(searchTerm)) && !encontrouPrimeiro) {
+                        cardDiv.classList.add('cyber-card-targeted');
+                        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        encontrouPrimeiro = true; 
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
