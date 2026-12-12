@@ -18,5 +18,3 @@
 ## Soma Simples
     -soma simples de 2 numeros.
 
-
-**Abra uma PR e contribua**
