@@ -1,0 +1,1 @@
+Conceitos de declaração de variáveis, tipos de dados e operadores em JavaScript.
