@@ -1,0 +1,15 @@
+services:
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: t4-python-demonstracoes:1.0
+
+    working_dir: /app
+
+    volumes:
+      - ../Demonstracao:/app
+
+    stdin_open: true
+    tty: true

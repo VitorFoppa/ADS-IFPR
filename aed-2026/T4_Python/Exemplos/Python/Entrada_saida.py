@@ -1,0 +1,10 @@
+nome = input("Digite seu nome: ")
+idade = int(input("Digite sua idade: "))
+altura = float(input("Digite sua altura (m): "))
+
+print("\n--- Dados lidos ---")
+print(f"Nome (direita) : [{nome:>12}]")
+print(f"Nome (esquerda): [{nome:<12}]")
+print(f"Idade (5 digitos): {idade:05d}")
+print(f"Altura: {altura:.2f} m")
+print(f"Altura em cm: {altura * 100:.1f} cm")
