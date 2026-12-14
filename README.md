@@ -6,6 +6,9 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=databricks&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
 
 Repositório acadêmico destinado à organização de atividades, exercícios, trabalhos práticos e projetos desenvolvidos durante o curso de **Análise e Desenvolvimento de Sistemas (ADS)** no Instituto Federal do Paraná (IFPR).
 
@@ -77,15 +80,30 @@ Repositório com materiais de estudo, exercícios e implementações desenvolvid
 
 ---
 
+### 4. Banco de Dados I (BD-1)
+
+Repositório com materiais de estudo, exercícios e atividades práticas desenvolvidos durante a disciplina de **Banco de Dados I**, abordando fundamentos de bancos de dados e gerenciamento de informações.
+
+O conteúdo acompanha o aprendizado dos conceitos relacionados à modelagem, organização, estruturação e manipulação de dados.
+
+**Repositório da disciplina:**
+
+📂 [Acessar Banco de Dados I](./BD-1/)
+
+---
+
 ##  Tecnologias e conceitos
 
 | Tecnologia / Conceito | Aplicação |
 |---|---|
+| Java | Programação e desenvolvimento de aplicações |
+| Python | Lógica de programação e desenvolvimento de soluções |
 | Assembly | Programação de baixo nível e operações em memória |
 | HTML5 | Estruturação de páginas web |
 | CSS3 | Estilização e responsividade |
 | JavaScript | Lógica de programação e interatividade |
 | Bootstrap 5 | Construção de interfaces responsivas |
+| Bancos de Dados | Organização e gerenciamento de informações |
 | Algoritmos | Resolução de problemas computacionais |
 | Estruturas de Dados | Organização e manipulação de informações |
 | Git | Controle de versão |
@@ -114,6 +132,9 @@ ADS-IFPR/
 │   └── README.md
 │
 ├── aed-2026/
+│   └── README.md
+│
+├── BD-1/
 │   └── README.md
 │
 └── README.md
@@ -153,11 +174,12 @@ Essa abordagem permite:
 - Preservar os registros de versionamento.
 - Centralizar os materiais acadêmicos em um único repositório.
 
-Os repositórios de origem:
+**Repositórios de origem:**
 
 - [Introdução à Computação](https://github.com/VitorFoppa/Introducao-a-Computacao)
 - [Desenvolvimento Web I](https://github.com/VitorFoppa/WEB-1)
 - [Algoritmos e Estruturas de Dados](https://github.com/VitorFoppa/aed-2026)
+- [Banco de Dados I](https://github.com/VitorFoppa/BD-1)
 
 ---
 
